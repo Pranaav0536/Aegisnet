@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGISNET - Maritime Drift Prediction</title>
+
+    <!-- Leaflet CSS for Map Styling -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen">
+        <div class="landing-content">
+            <p class="landing-subtitle">Neutral Nodes presents</p>
+            <h1 class="landing-title">AEGISNET</h1>
+            <button id="enter-btn">Open Simulation</button>
+        </div>
+    </div>
+
+    <!-- Container for the Leaflet Map -->
+    <div id="map"></div>
+
+    <!-- Intelligence Panel -->
+    <div id="intel-panel" class="navy-theme">
+        <div class="intel-header">MARITIME INTELLIGENCE LAYER</div>
+        <div class="intel-row">
+            <span class="label">SYSTEM STATUS:</span>
+            <span class="value status-offline">OFFLINE MODE ACTIVE</span>
+        </div>
+        <div class="intel-row">
+            <span class="label">THREAT LEVEL:</span>
+            <span class="value" id="risk-level">CALCULATING...</span>
+        </div>
+        <div class="intel-row">
+            <span class="label">EST. TIME TO BOUNDARY:</span>
+            <span class="value" id="ttb">-- HR</span>
+        </div>
+        <div class="intel-row">
+            <span class="label">DRIFT SPEED:</span>
+            <span class="value" id="drift-speed">-- KTS</span>
+        </div>
+    </div>
+
+    <!-- Input Dashboard for Simulation Variables -->
+    <div id="dashboard" class="navy-theme">
+        <h2>AEGISNET Controls</h2>
+        <div class="control-group">
+            <label>Wind Speed (knots):</label>
+            <input type="number" id="wind-speed" value="15" min="0">
+        </div>
+        <div class="control-group">
+            <label>Wind Direction (°):</label>
+            <input type="number" id="wind-dir" value="45" min="0" max="360" placeholder="0 = North">
+        </div>
+        <div class="control-group">
+            <label>Current Speed (knots):</label>
+            <input type="number" id="current-speed" value="2" min="0">
+        </div>
+        <div class="control-group">
+            <label>Current Direction (°):</label>
+            <input type="number" id="current-dir" value="90" min="0" max="360" placeholder="0 = North">
+        </div>
+        <button id="update-btn">Update Prediction</button>
+    </div>
+
+    <!-- Alert Banner -->
+    <div id="alert-box" class="hidden">
+        ⚠️ ALERT: Predicted trajectory crosses restricted boundary!
+    </div>
+
+    <!-- Leaflet.js for Interactive Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Turf.js for Geospatial Math (Intersection calculation) -->
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+
+    <!-- Custom Application Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>

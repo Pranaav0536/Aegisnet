@@ -1,0 +1,270 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background-color: #0b1120;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    /* Keep map below overlays */
+    /* Add a slight dark filter to the map for the navy theme */
+    filter: brightness(0.8) contrast(1.1) sepia(0.2) hue-rotate(180deg) saturate(1.5);
+}
+
+/* Base class for Navy/Maritime themed panels */
+.navy-theme {
+    background: rgba(10, 25, 47, 0.9) !important;
+    border: 1px solid #1e3a8a;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(30, 58, 138, 0.3);
+    color: #e2e8f0;
+    backdrop-filter: blur(8px);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#intel-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 15px;
+    border-radius: 4px;
+    z-index: 1000;
+    width: 320px;
+}
+
+.intel-header {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #38bdf8;
+    border-bottom: 2px solid #0ea5e9;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.intel-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+.intel-row .label {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.intel-row .value {
+    font-weight: bold;
+    text-align: right;
+}
+
+.status-offline {
+    color: #f59e0b;
+    animation: blink-soft 2s infinite;
+}
+
+.risk-low {
+    color: #10b981;
+}
+
+.risk-medium {
+    color: #f59e0b;
+}
+
+.risk-high {
+    color: #ef4444;
+    animation: blink-fast 1s infinite;
+}
+
+#dashboard {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 20px;
+    border-radius: 4px;
+    z-index: 1000;
+    width: 250px;
+}
+
+#dashboard h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #38bdf8;
+    border-bottom: 2px solid #0ea5e9;
+    padding-bottom: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 1px;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.control-group input {
+    width: 100%;
+    padding: 8px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #334155;
+    color: #38bdf8;
+    border-radius: 2px;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.control-group input:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    box-shadow: 0 0 5px rgba(14, 165, 233, 0.5);
+}
+
+#update-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #0284c7;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 2px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+#update-btn:hover {
+    background-color: #0369a1;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+#alert-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(220, 38, 38, 0.95);
+    border: 2px solid #f87171;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+    display: none;
+    animation: blink-fast 1s infinite;
+}
+
+#alert-box.visible {
+    display: block;
+}
+
+@keyframes blink-soft {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes blink-fast {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Utility to ensure Leaflet UI matches theme slightly */
+.leaflet-control-zoom a {
+    background-color: rgba(10, 25, 47, 0.9) !important;
+    color: #38bdf8 !important;
+    border-color: #1e3a8a !important;
+}
+
+/* Remove Leaflet's default white background for divIcons */
+.boat-marker-container {
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+/* --- LANDING SCREEN --- */
+#landing-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e3a8a 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #e2e8f0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.landing-subtitle {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin-bottom: 0px;
+    letter-spacing: 2px;
+}
+
+.landing-title {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+#enter-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background-color: transparent;
+    color: #38bdf8;
+    border: 2px solid #38bdf8;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+#enter-btn:hover {
+    background-color: #0284c7;
+    color: white;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+}
